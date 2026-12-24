@@ -1,3 +1,5 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
 filegroup(
     name = "assets",
     srcs = glob(["*.*"]),
@@ -14,5 +16,6 @@ cc_binary(
     deps = [
         "@geometry-central//:surface",
         "@polyscope",
+        "@polyscope//deps/args/args",
     ],
 )
