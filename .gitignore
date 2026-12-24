@@ -1,6 +1,8 @@
 # Build directories
 build/
 build_debug/
+/bazel-*
+MODULE.bazel.lock
 
 # Editor and OS things
 .DS_Store

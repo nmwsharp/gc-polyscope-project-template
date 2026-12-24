@@ -1,0 +1,21 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+filegroup(
+    name = "assets",
+    srcs = glob(["*.*"]),
+)
+
+# Example:
+# bazel run :example -- fox.ply
+cc_binary(
+    name = "example",
+    srcs = ["src/main.cpp"],
+    data = [
+        ":assets",
+    ],
+    deps = [
+        "@geometry-central//:surface",
+        "@polyscope",
+        "@polyscope//deps/args/args",
+    ],
+)
